@@ -1,0 +1,226 @@
+<%
+  const heroProducts = (typeof products !== 'undefined' && products)
+    ? products
+    : ((typeof featured !== 'undefined' && featured) ? featured : []);
+  const bestSellerProducts = (typeof bestSellers !== 'undefined' && bestSellers)
+    ? bestSellers
+    : ((typeof featured !== 'undefined' && featured) ? featured : []);
+  const topHero = (heroProducts || []).slice(0, 3);
+%>
+
+<section class="hero-peak full-bleed no-reveal" aria-label="Giới thiệu">
+  <div class="container">
+    <div class="hero-peak-inner <%= (topHero && topHero.length) ? '' : 'hero-peak-inner--solo' %>">
+      <div class="hero-peak-left">
+        <div class="hero-eyebrow intro-item">0.1 Coffee • Fresh daily</div>
+        <h1 class="hero-title intro-item">
+          Nâng mood bằng
+          <span class="hero-highlight">cà phê ngon</span>
+          mỗi ngày
+        </h1>
+        <p class="hero-subtitle intro-item">Mượt – thơm – cân bằng. Chọn món, thêm vào giỏ, checkout trong vài giây.</p>
+        <div class="hero-cta intro-item">
+          <a href="/products?category=all" class="btn btn-primary btn-hero btn-arrow">Xem sản phẩm</a>
+          <a href="/contact" class="btn btn-outline-secondary btn-hero">Liên hệ</a>
+        </div>
+        <div class="hero-stats intro-item">
+          <div class="stat">
+            <div class="stat-num">~2 phút</div>
+            <div class="stat-label">đặt món</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">thơm mới</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Gọn</div>
+            <div class="stat-label">trải nghiệm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-peak-right">
+        <% if (topHero && topHero.length) { %>
+          <div class="hero-stack" aria-label="Gợi ý hôm nay">
+            <% topHero.forEach((p, i) => { %>
+              <a class="hero-stack-card tilt-card" href="/products/<%= p.slug %>" style="--i:<%= i %>" data-animate="scale-in" data-delay="<%= 110 + i * 80 %>">
+                <div class="hero-stack-img" style="background-image:url('/images/placeholder.svg')" data-bg="<%= p.imageUrl || '' %>" aria-hidden="true"></div>
+                <div class="hero-stack-meta">
+                  <div class="hero-stack-name"><%= p.name %></div>
+                  <div class="hero-stack-sub"><%= p.Category ? p.Category.name : 'Gợi ý' %> • <span class="text-accent"><%= p.price %> VND</span></div>
+                  <div class="hero-stack-cta">View more →</div>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mt-4">
+  <div class="row g-3">
+    <div class="col-12 col-lg-4" data-animate="fade-up">
+      <div class="feature-card tilt-card">
+        <div class="feature-icon" aria-hidden="true">☕</div>
+        <div class="feature-title">Chất lượng rõ ràng</div>
+        <div class="feature-text">Hương vị cân bằng, dễ uống, hợp gu nhiều người.</div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4" data-animate="fade-up" data-delay="80">
+      <div class="feature-card tilt-card">
+        <div class="feature-icon" aria-hidden="true">⚡</div>
+        <div class="feature-title">Trải nghiệm nhanh</div>
+        <div class="feature-text">Thêm giỏ hàng + toast phản hồi, thao tác gọn.</div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4" data-animate="fade-up" data-delay="160">
+      <div class="feature-card tilt-card">
+        <div class="feature-icon" aria-hidden="true">✨</div>
+        <div class="feature-title">Giao diện premium</div>
+        <div class="feature-text">Reveal, parallax, hover overlay, smooth scroll.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%
+  const allCats = (typeof categories !== 'undefined' && Array.isArray(categories)) ? categories : [];
+  const marqueeCats = allCats.filter(c => c && c.slug && c.slug !== 'all' && c.slug !== 'topping');
+  const marqueeList = (marqueeCats && marqueeCats.length) ? marqueeCats : [
+    { slug: 'ca-phe', name: 'Cà phê' },
+    { slug: 'tra', name: 'Trà' },
+    { slug: 'matcha', name: 'Matcha' },
+    { slug: 'do-nuong', name: 'Đồ nướng' }
+  ];
+%>
+
+<section class="marquee-wrap my-4" aria-label="Danh mục sản phẩm">
+  <div class="marquee">
+    <div class="marquee-track">
+      <% marqueeList.forEach(c => { %>
+        <a class="marquee-chip" href="/products?category=<%= c.slug %>"><%= c.name %></a>
+      <% }) %>
+      <% marqueeList.forEach(c => { %>
+        <a class="marquee-chip" href="/products?category=<%= c.slug %>"><%= c.name %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="mt-4 mb-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-5">
+      <div class="sticky-pinned">
+        <div class="sticky-card sticky-card-peak" data-animate="fade-up" data-story-pinned>
+          <div
+            class="sticky-card-media sticky-card-media-peak"
+            aria-hidden="true"
+            data-parallax="0.08"
+            data-story-media
+          ></div>
+          <h3 class="mt-3 mb-2" data-story-title>Story mode: từng lớp vị</h3>
+          <p class="text-muted mb-0" data-story-text>Cuộn bên phải để thấy nội dung thay đổi theo từng bước.</p>
+          <div class="story-progress" data-story-progress aria-label="Tiến trình story"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-7">
+      <div
+        class="step-card step-card-peak"
+        data-animate="fade-up"
+        data-delay="0"
+        data-story-step
+        data-story-title="Chọn món theo mood"
+        data-story-text="Tìm đúng gu trong vài click: cà phê, trà, bánh."
+        data-story-bg="/images/story/caphe-cold.jpg"
+      >
+        <div class="step-kicker">Bước 01</div>
+        <div class="step-title">Chọn món theo mood</div>
+        <div class="text-muted">Tìm đúng gu trong vài click: cà phê, trà, bánh.</div>
+      </div>
+      <div
+        class="step-card step-card-peak"
+        data-animate="fade-up"
+        data-delay="90"
+        data-story-step
+        data-story-title="Thêm giỏ • Checkout nhanh"
+        data-story-text="Hiệu ứng phản hồi rõ ràng, thao tác không rối."
+        data-story-bg="/images/story/images.jpg"
+      >
+        <div class="step-kicker">Bước 02</div>
+        <div class="step-title">Thêm giỏ • Checkout nhanh</div>
+        <div class="text-muted">Hiệu ứng phản hồi rõ ràng, thao tác không rối.</div>
+      </div>
+      <div
+        class="step-card step-card-peak"
+        data-animate="fade-up"
+        data-delay="180"
+        data-story-step
+        data-story-title="Thưởng thức"
+        data-story-text="Cảm giác “mượt” từ UI tới trải nghiệm uống."
+        data-story-bg="/images/story/images(1).jpg"
+      >
+        <div class="step-kicker">Bước 03</div>
+        <div class="step-title">Thưởng thức</div>
+        <div class="text-muted">Cảm giác “mượt” từ UI tới trải nghiệm uống.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head" data-animate="fade-up">
+    <div>
+      <h2 class="mb-1">Best sellers</h2>
+      <div class="text-muted">Những món được chọn nhiều nhất.</div>
+    </div>
+    <a class="btn btn-sm btn-outline-primary btn-arrow" href="/products?category=all">Xem tất cả</a>
+  </div>
+
+  <% if (!bestSellerProducts || !bestSellerProducts.length) { %>
+    <div class="p-3 text-muted">Chưa có dữ liệu bán chạy. Hãy đặt vài đơn để hệ thống thống kê.</div>
+  <% } else { %>
+    <div class="row">
+      <% bestSellerProducts.forEach((p, i) => { %>
+        <div class="col-6 col-md-4 col-lg-3 mb-3" data-animate="fade-up" data-delay="<%= i * 70 %>">
+          <div class="card h-100 product-card-peak tilt-card">
+            <a class="card-img-link" href="/products/<%= p.slug %>">
+              <img loading="lazy" src="<%= p.imageUrl || '/images/placeholder.svg' %>" class="card-img-top" alt="<%= p.name %>">
+              <button
+                type="button"
+                class="wishlist-btn"
+                data-wishlist-toggle
+                data-product-id="<%= p.id %>"
+                data-product-slug="<%= p.slug %>"
+                data-product-name="<%= p.name %>"
+                data-product-price="<%= p.price %> VND"
+                data-product-image="<%= p.imageUrl || '/images/placeholder.svg' %>"
+                data-product-category="<%= p.Category ? p.Category.name : '' %>"
+                aria-pressed="false"
+                aria-label="Yêu thích"
+                title="Thêm vào yêu thích"
+              >♥</button>
+              <span class="card-img-overlay-text">View more</span>
+            </a>
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <h6 class="card-title mb-1"><a href="/products/<%= p.slug %>"><%= p.name %></a></h6>
+              </div>
+              <p class="text-muted small mb-1"><%= p.Category ? p.Category.name : '' %></p>
+              <p class="text-primary mb-2"><%= p.price %> VND</p>
+              <div class="d-flex gap-2">
+                <form method="post" action="/cart/add/<%= p.id %>">
+                  <input type="hidden" name="qty" value="1" />
+                  <button class="btn btn-sm btn-primary">Thêm vào giỏ</button>
+                </form>
+                <a class="btn btn-sm btn-outline-secondary" href="/products/<%= p.slug %>" target="_blank">Xem</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

@@ -1,0 +1,171 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Cấu hình Chatbot</h1>
+  <a class="btn btn-sm btn-outline-secondary" href="/admin">Về Dashboard</a>
+</div>
+
+<% if (saved) { %>
+  <div class="alert alert-success">Đã lưu cấu hình chatbot.</div>
+<% } %>
+
+<% if (error) { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-7">
+    <div class="card p-3">
+      <h5 class="mb-2">Nội dung trả lời</h5>
+      <form method="post" action="/admin/chatbot">
+        <h5 class="mb-2">Phạm vi hoạt động (Scope)</h5>
+
+        <div class="row g-2">
+          <div class="col-12 col-md-6">
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="allowOffTopic" name="allowOffTopic" value="1" <%= (config && config.scope && config.scope.allowOffTopic) ? 'checked' : '' %> />
+              <label class="form-check-label" for="allowOffTopic">Cho phép trả lời ngoài chủ đề</label>
+              <div class="form-text">Khuyến nghị: tắt để tránh trả lời lung tung.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="allowExpertAdvice" name="allowExpertAdvice" value="1" <%= (config && config.scope && config.scope.allowExpertAdvice) ? 'checked' : '' %> />
+              <label class="form-check-label" for="allowExpertAdvice">Cho phép tư vấn chuyên sâu</label>
+              <div class="form-text">Khuyến nghị: tắt (y tế/pháp lý/tài chính...).</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Chức năng bán hàng</label>
+            <select class="form-select" name="commerceMode">
+              <% const cm = (config && config.scope && config.scope.commerceMode) ? String(config.scope.commerceMode) : 'add_to_cart'; %>
+              <option value="suggest_only" <%= cm === 'suggest_only' ? 'selected' : '' %>>Chỉ gợi ý (không thêm giỏ)</option>
+              <option value="add_to_cart" <%= cm === 'add_to_cart' ? 'selected' : '' %>>Thêm vào giỏ (không chốt đơn)</option>
+              <option value="create_order" <%= cm === 'create_order' ? 'selected' : '' %>>Chốt đơn qua chatbot (tạo đơn)</option>
+            </select>
+            <div class="form-text">Khuyến nghị: "Thêm vào giỏ" (an toàn, rõ ràng).</div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Chế độ AI</label>
+            <select class="form-select" name="aiMode">
+              <% const am = (config && config.scope && config.scope.aiMode) ? String(config.scope.aiMode) : 'on_topic_only'; %>
+              <option value="off" <%= am === 'off' ? 'selected' : '' %>>Tắt AI (chỉ rule/FAQ)</option>
+              <option value="on_topic_only" <%= am === 'on_topic_only' ? 'selected' : '' %>>AI trong chủ đề (khuyến nghị)</option>
+              <option value="on_topic_and_offtopic" <%= am === 'on_topic_and_offtopic' ? 'selected' : '' %>>AI cả ngoài chủ đề</option>
+            </select>
+            <div class="form-text">AI chỉ gọi qua backend; nếu thiếu GROQ API key thì sẽ tự fallback.</div>
+          </div>
+        </div>
+
+        <hr class="my-3" />
+
+        <div class="mb-3">
+          <label class="form-label">Giới thiệu quán</label>
+          <textarea class="form-control" name="introText" rows="3" maxlength="600"><%= (config && config.introText) ? config.introText : '' %></textarea>
+          <div class="form-text">Hiển thị khi khách chào hoặc hỏi "giới thiệu".</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Địa chỉ</label>
+          <textarea class="form-control" name="addressText" rows="2" maxlength="400"><%= (config && config.addressText) ? config.addressText : '' %></textarea>
+          <div class="form-text">Hiển thị khi khách hỏi địa chỉ.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Số điện thoại / Hotline</label>
+          <input class="form-control" name="phoneText" maxlength="200" value="<%= (config && config.phoneText) ? config.phoneText : '' %>" />
+          <div class="form-text">Ví dụ: "SĐT liên hệ: 09xx xxx xxx".</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">WiFi</label>
+          <textarea class="form-control" name="wifiText" rows="2" maxlength="400"><%= (config && config.wifiText) ? config.wifiText : '' %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Chỗ ngồi</label>
+          <textarea class="form-control" name="seatingText" rows="2" maxlength="400"><%= (config && config.seatingText) ? config.seatingText : '' %></textarea>
+        </div>
+
+        <hr class="my-3" />
+
+        <div class="mb-3">
+          <label class="form-label">Giờ mở cửa</label>
+          <textarea class="form-control" name="hoursText" rows="2" maxlength="500" required><%= (config && config.hoursText) ? config.hoursText : '' %></textarea>
+          <div class="form-text">Hiển thị khi khách hỏi giờ mở cửa.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Khuyến mãi / Ưu đãi</label>
+          <textarea class="form-control" name="promoText" rows="3" maxlength="800" required><%= (config && config.promoText) ? config.promoText : '' %></textarea>
+          <div class="form-text">Hiển thị khi khách hỏi khuyến mãi / voucher.</div>
+        </div>
+
+        <hr class="my-3" />
+
+        <h6 class="mb-2">Chính sách (dữ liệu trả lời)</h6>
+        <div class="mb-3">
+          <label class="form-label">Chính sách giao hàng</label>
+          <textarea class="form-control" name="shippingText" rows="2" maxlength="800"><%= (config && config.policies && config.policies.shippingText) ? config.policies.shippingText : '' %></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Chính sách thanh toán</label>
+          <textarea class="form-control" name="paymentText" rows="2" maxlength="800"><%= (config && config.policies && config.policies.paymentText) ? config.policies.paymentText : '' %></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Chính sách đổi trả</label>
+          <textarea class="form-control" name="returnText" rows="2" maxlength="1000"><%= (config && config.policies && config.policies.returnText) ? config.policies.returnText : '' %></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Chính sách bảo mật</label>
+          <textarea class="form-control" name="privacyText" rows="2" maxlength="1200"><%= (config && config.policies && config.policies.privacyText) ? config.policies.privacyText : '' %></textarea>
+        </div>
+
+        <hr class="my-3" />
+
+        <h6 class="mb-2">Tính năng</h6>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" id="enableSuggestions" name="enableSuggestions" value="1" <%= (config && config.enableSuggestions) ? 'checked' : '' %> />
+          <label class="form-check-label" for="enableSuggestions">Bật gợi ý đồ uống ("gợi ý / uống gì")</label>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="enableUpsell" name="enableUpsell" value="1" <%= (config && config.enableUpsell) ? 'checked' : '' %> />
+          <label class="form-check-label" for="enableUpsell">Bật gợi ý ăn kèm sau khi thêm giỏ</label>
+        </div>
+
+        <hr class="my-3" />
+
+        <h6 class="mb-2">FAQ / Câu hỏi thường gặp (Knowledge Base)</h6>
+        <div class="mb-3">
+          <label class="form-label">FAQ JSON</label>
+          <textarea class="form-control font-monospace" name="faqJson" rows="12" maxlength="12000"><%= JSON.stringify((config && config.faqItems) ? config.faqItems : [], null, 2) %></textarea>
+          <div class="form-text">
+            Mỗi item gồm: <code>question</code>, <code>keywords</code> (mảng), <code>answer</code>, và tuỳ chọn <code>actions</code>.
+            Chatbot sẽ tự tìm câu trả lời theo câu hỏi/keywords.
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Lưu cấu hình</button>
+        <a class="btn btn-outline-secondary" href="/admin/account">Về Tài khoản Admin</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="card p-3">
+      <h5 class="mb-2">Gợi ý thử nhanh</h5>
+      <div class="text-muted small mb-2">Mở chatbot ở trang bất kỳ và thử:</div>
+      <ul class="mb-0">
+        <li>"giới thiệu"</li>
+        <li>"giờ mở cửa"</li>
+        <li>"địa chỉ"</li>
+        <li>"wifi"</li>
+        <li>"khuyến mãi"</li>
+        <li>"gợi ý"</li>
+        <li>"đặt 2 cà phê đen"</li>
+        <li>"phí ship"</li>
+        <li>"cách đặt hàng"</li>
+      </ul>
+    </div>
+  </div>
+</div>

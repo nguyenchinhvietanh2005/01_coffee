@@ -1,0 +1,36 @@
+<section class="page-hero full-bleed mb-4 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">Wishlist</div>
+        <h1 class="page-title intro-item">Danh sách yêu thích</h1>
+        <p class="page-sub intro-item">Lưu nhanh món bạn thích để quay lại đặt sau.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a class="btn btn-sm btn-outline-primary btn-arrow" href="/products?category=all">Tìm thêm món</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-3" data-animate="fade-up">
+    <div class="text-muted">Mẹo: bấm <strong>♥</strong> ở thẻ sản phẩm để lưu.</div>
+    <button class="btn btn-sm btn-outline-secondary" id="wishlistClearBtn" type="button">Xoá tất cả</button>
+  </div>
+
+  <div id="wishlistEmpty" class="card p-4 text-center" data-animate="fade-up" data-delay="80" style="display:none;">
+    <div class="h5 mb-2">Chưa có món nào</div>
+    <div class="text-muted mb-3">Bạn có thể thêm từ trang Sản phẩm hoặc Chi tiết sản phẩm.</div>
+    <a class="btn btn-primary btn-arrow" href="/products?category=all">Đi tới Sản phẩm</a>
+  </div>
+
+  <div id="wishlistGrid" class="row g-3" style="display:none;"></div>
+</section>
+
+<script>
+  // Ensure wishlist page works even if JS is loaded late
+  (function() {
+    window.__WISHLIST_PAGE__ = true;
+  })();
+</script>

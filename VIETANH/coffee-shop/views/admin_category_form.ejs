@@ -1,0 +1,22 @@
+<h2><%= category ? 'Sửa danh mục' : 'Thêm danh mục' %></h2>
+<% if (typeof errors !== 'undefined' && errors.length) { %>
+  <div class="alert alert-danger">
+    <ul>
+      <% errors.forEach(e => { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+<form method="post" action="<%= category ? ('/admin/categories/' + category.id + '/edit') : '/admin/categories/new' %>">
+  <div class="mb-3">
+    <label class="form-label">Tên</label>
+    <input class="form-control" name="name" value="<%= category ? category.name : '' %>" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Slug</label>
+    <input class="form-control" name="slug" value="<%= category ? category.slug : '' %>" />
+  </div>
+  <button class="btn btn-primary">Lưu</button>
+  <a class="btn btn-secondary" href="/admin/categories">Hủy</a>
+</form>

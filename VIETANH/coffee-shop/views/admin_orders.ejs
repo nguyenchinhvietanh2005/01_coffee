@@ -1,0 +1,29 @@
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <h2 class="mb-0">Quản lý đơn hàng</h2>
+  <a class="btn btn-sm btn-outline-secondary" href="/admin">Về dashboard</a>
+</div>
+  <% if (!orders || orders.length === 0) { %>
+    <p>Không có đơn hàng.</p>
+  <% } else { %>
+    <div class="card p-2 p-md-3">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+        <tr><th>ID</th><th>Người mua</th><th>Tổng</th><th>Trạng thái</th><th>Ngày</th><th>Hành động</th></tr>
+          </thead>
+          <tbody>
+        <% orders.forEach(o => { %>
+          <tr>
+            <td><%= o.id %></td>
+            <td><%= o.User ? o.User.name : 'Khách' %> (<%= o.userId %>)</td>
+            <td><%= (o.totalAmount||0).toLocaleString() %> VND</td>
+            <td><%= o.status %></td>
+            <td><%= new Date(o.createdAt).toLocaleString() %></td>
+            <td><a class="btn btn-sm btn-primary" href="/admin/orders/<%= o.id %>">Xem</a></td>
+          </tr>
+        <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } %>

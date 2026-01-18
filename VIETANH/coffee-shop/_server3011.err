@@ -1,0 +1,1 @@
+Sat, 17 Jan 2026 08:41:37 GMT express deprecated res.location("back"): use res.location(req.get("Referrer") || "/") and refer to https://dub.sh/security-redirect for best practices at routes\cart.js:269:14

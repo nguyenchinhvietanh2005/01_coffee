@@ -1,0 +1,99 @@
+<section class="page-hero full-bleed mb-4 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">Catalog</div>
+        <h1 class="page-title intro-item">Danh mục sản phẩm</h1>
+        <p class="page-sub intro-item">Xem nhanh theo nhóm — hover để xem thêm.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a class="btn btn-sm btn-outline-primary btn-arrow" href="/products?category=all">Mở trang sản phẩm</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section>
+    <div class="section-head" data-animate="fade-up">
+      <div>
+        <h2 class="mb-1">All</h2>
+        <div class="text-muted">Tất cả sản phẩm</div>
+      </div>
+    </div>
+    <div class="row">
+      <% allProducts.forEach((p, i) => { %>
+        <div class="col-6 col-md-4 col-lg-3 mb-3" data-animate="fade-up" data-delay="<%= i * 60 %>">
+          <div class="card h-100 tilt-card">
+            <a class="card-img-link" href="/products/<%= p.slug %>">
+              <img loading="lazy" src="<%= p.imageUrl || '/images/placeholder.svg' %>" class="card-img-top" alt="<%= p.name %>" style="height:160px;object-fit:cover">
+              <span class="card-img-overlay-text">View more</span>
+            </a>
+            <div class="card-body">
+              <h6 class="card-title mb-1"><a href="/products/<%= p.slug %>"><%= p.name %></a></h6>
+              <p class="text-primary mb-2"><%= (p.price||0).toLocaleString() %> VND</p>
+              <div class="d-flex gap-2">
+                <form method="post" action="/cart/add/<%= p.id %>">
+                  <input type="hidden" name="qty" value="1" />
+                  <button class="btn btn-sm btn-primary">Thêm vào giỏ</button>
+                </form>
+                <a class="btn btn-sm btn-outline-secondary" href="/products/<%= p.slug %>" target="_blank">Xem</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="mt-4">
+    <div class="section-head" data-animate="fade-up">
+      <div>
+        <h2 class="mb-1">Đồ ăn vặt</h2>
+        <div class="text-muted">Ăn nhẹ cho đúng vibe</div>
+      </div>
+    </div>
+    <div class="row">
+      <% snacks.forEach((p, i) => { %>
+        <div class="col-6 col-md-4 col-lg-3 mb-3" data-animate="fade-up" data-delay="<%= i * 60 %>">
+          <div class="card h-100 tilt-card">
+            <a class="card-img-link" href="/products/<%= p.slug %>">
+              <img loading="lazy" src="<%= p.imageUrl || '/images/placeholder.svg' %>" class="card-img-top" alt="<%= p.name %>" style="height:160px;object-fit:cover">
+              <span class="card-img-overlay-text">View more</span>
+            </a>
+            <div class="card-body">
+              <h6 class="card-title mb-1"><a href="/products/<%= p.slug %>"><%= p.name %></a></h6>
+              <p class="text-primary mb-0"><%= (p.price||0).toLocaleString() %> VND</p>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="mt-4">
+    <div class="section-head" data-animate="fade-up">
+      <div>
+        <h2 class="mb-1">Đồ uống</h2>
+        <div class="text-muted">Nhóm theo loại • size M/L</div>
+      </div>
+    </div>
+    <% drinkGroups.forEach(group => { %>
+      <div class="card p-3 mb-3 tilt-card" data-animate="fade-up">
+        <h4><%= group.name %></h4>
+        <div class="row">
+          <% group.products.forEach(item => { %>
+            <div class="col-md-4 mb-3">
+              <div class="card p-2 tilt-card">
+                <h5><%= item.name %></h5>
+                <% if (item.sizes && (item.sizes.M || item.sizes.L)) { %>
+                  <p>M: <%= item.sizes.M ? item.sizes.M.toLocaleString() : '-' %> VND &nbsp; L: <%= item.sizes.L ? item.sizes.L.toLocaleString() : '-' %> VND</p>
+                <% } else { %>
+                  <p><%= (item.price||0).toLocaleString() %> VND</p>
+                <% } %>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </section>

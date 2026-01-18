@@ -1,0 +1,45 @@
+<% const dateText = post && post.publishedAt ? post.publishedAt.toLocaleDateString('vi-VN') : ''; %>
+<% const kind = (post && post.type === 'announcement') ? 'Thông báo' : 'Tin tức'; %>
+
+<section class="page-hero full-bleed mb-3 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item"><%= kind %> • <%= dateText %></div>
+        <h1 class="page-title intro-item"><%= post.title %></h1>
+        <p class="page-sub intro-item">Tin mới nhất từ 0.1 Coffee.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a class="btn btn-sm btn-outline-secondary" href="/news">← Quay lại</a>
+        <a class="btn btn-sm btn-outline-primary btn-arrow" href="/products?category=all">Xem sản phẩm</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<article class="card p-3 p-md-4 tilt-card">
+  <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-2">
+    <span class="badge <%= (post && post.type === 'announcement') ? 'bg-secondary' : 'bg-primary' %>"><%= kind %></span>
+    <small class="text-muted"><%= dateText %></small>
+  </div>
+
+  <h2 class="mb-2" style="display:none"><%= post.title %></h2>
+
+  <% if (post.imageUrl) { %>
+    <img loading="lazy" src="<%= post.imageUrl %>" alt="<%= post.title %>" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;border:1px solid rgba(47,26,13,0.10)">
+  <% } %>
+
+  <div class="mt-3" style="white-space:pre-wrap;line-height:1.7"><%= post.content %></div>
+
+  <hr class="my-4">
+  <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap">
+    <div>
+      <h5 class="mb-1">Cần tư vấn nhanh?</h5>
+      <div class="text-muted">Bạn có thể nhắn tin qua chatbot hoặc gửi form liên hệ để chúng tôi hỗ trợ sớm nhất.</div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-outline-secondary" href="/contact">Liên hệ</a>
+      <a class="btn btn-primary" href="/products?category=all">Xem sản phẩm</a>
+    </div>
+  </div>
+</article>

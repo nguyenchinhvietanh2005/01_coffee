@@ -1,0 +1,22 @@
+<div class="auth">
+  <h1>Đăng ký</h1>
+  <% if (typeof errors !== 'undefined' && errors.length) { %>
+    <div class="alert alert-danger">
+      <ul>
+        <% errors.forEach(e => { %>
+          <li><%= e.msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+  <form method="post" action="/auth/register">
+    <% if (typeof next !== 'undefined' && next) { %>
+      <input type="hidden" name="next" value="<%= next %>">
+    <% } %>
+    <div class="mb-2"><label>Họ tên <input name="name" type="text" class="form-control" value="<%= data && data.name ? data.name : '' %>"></label></div>
+    <div class="mb-2"><label>Email <input name="email" type="email" class="form-control" value="<%= data && data.email ? data.email : '' %>"></label></div>
+    <div class="mb-2"><label>Mật khẩu <input name="password" type="password" class="form-control"></label></div>
+    <button class="btn btn-primary" type="submit">Đăng ký</button>
+  </form>
+  <p class="mt-2">Đã có tài khoản? <a href="/auth/login">Đăng nhập</a></p>
+</div>

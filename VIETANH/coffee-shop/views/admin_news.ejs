@@ -1,0 +1,31 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Quản lý Tin tức</h2>
+  <a class="btn btn-primary" href="/admin/news/new">Thêm tin</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Tiêu đề</th>
+      <th>Loại</th>
+      <th>Ngày</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% news.forEach((n, idx) => { %>
+      <tr>
+        <td><%= idx+1 %></td>
+        <td><%= n.title %></td>
+        <td><%= n.type %></td>
+        <td><%= n.publishedAt ? n.publishedAt.toLocaleString() : '' %></td>
+        <td>
+          <a class="btn btn-sm btn-secondary" href="/admin/news/<%= n.id %>/edit">Sửa</a>
+          <form action="/admin/news/<%= n.id %>/delete" method="post" style="display:inline" onsubmit="return confirm('Xác nhận xóa?')">
+            <button class="btn btn-sm btn-danger" type="submit">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

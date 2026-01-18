@@ -1,0 +1,15 @@
+<h2>Sitemap</h2>
+<ul>
+  <% urls.forEach(u => { %>
+    <li><a href="<%= u.url %>"><%= u.title %></a></li>
+  <% }) %>
+  <% if (categories && categories.length) { %>
+    <li><strong>Danh mục sản phẩm</strong>
+      <ul>
+        <% categories.forEach(c => { %>
+          <li><a href="/products?category=<%= c.slug %>"><%= c.name %></a></li>
+        <% }) %>
+      </ul>
+    </li>
+  <% } %>
+</ul>

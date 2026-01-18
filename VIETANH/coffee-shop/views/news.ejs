@@ -1,0 +1,60 @@
+<% const activeType = (typeof type !== 'undefined' && type) ? type : 'all'; %>
+<% const titleText = activeType === 'announcement' ? 'Thông báo' : (activeType === 'news' ? 'Tin tức' : 'Tin tức & Thông báo'); %>
+
+<section class="page-hero full-bleed mb-4 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">Updates</div>
+        <h1 class="page-title intro-item"><%= titleText %></h1>
+        <p class="page-sub intro-item">Cập nhật ưu đãi, thông báo và bài viết mới nhất.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <div class="btn-group" role="group" aria-label="Bộ lọc tin tức">
+          <a class="btn btn-sm <%= activeType === 'news' ? 'btn-primary' : 'btn-outline-primary' %>" href="/news?type=news">Tin tức</a>
+          <a class="btn btn-sm <%= activeType === 'announcement' ? 'btn-primary' : 'btn-outline-primary' %>" href="/news?type=announcement">Thông báo</a>
+          <a class="btn btn-sm <%= activeType === 'all' ? 'btn-primary' : 'btn-outline-primary' %>" href="/news">Tất cả</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (!posts || !posts.length) { %>
+  <div class="card p-4">
+    <h5 class="mb-1">Chưa có bài viết</h5>
+    <div class="text-muted">Bạn quay lại sau nhé — chúng tôi sẽ cập nhật thêm nội dung trong thời gian tới.</div>
+  </div>
+<% } else { %>
+  <div class="row g-3">
+    <% posts.forEach((p, i) => { %>
+      <% const dateText = p.publishedAt ? p.publishedAt.toLocaleDateString('vi-VN') : ''; %>
+      <% const kind = (p.type === 'announcement') ? 'Thông báo' : 'Tin tức'; %>
+      <% const raw = String(p.content || '').replace(/\s+/g, ' ').trim(); %>
+      <% const excerpt = raw.length > 140 ? raw.slice(0, 140) + '…' : raw; %>
+      <div class="col-12 col-md-6 col-lg-4" data-animate="fade-up" data-delay="<%= i * 70 %>">
+        <a href="/news/<%= p.slug %>" class="text-decoration-none">
+          <div class="card h-100 tilt-card">
+            <% if (p.imageUrl) { %>
+              <div class="card-img-link">
+                <img loading="lazy" src="<%= p.imageUrl %>" alt="<%= p.title %>" class="card-img-top" style="height:160px;object-fit:cover">
+                <span class="card-img-overlay-text">Đọc thêm</span>
+              </div>
+            <% } %>
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <span class="badge <%= p.type === 'announcement' ? 'bg-secondary' : 'bg-primary' %>"><%= kind %></span>
+                <small class="text-muted"><%= dateText %></small>
+              </div>
+              <h5 class="card-title mb-2" style="color:inherit"><%= p.title %></h5>
+              <p class="card-text text-muted mb-0" style="min-height:3.2em"><%= excerpt %></p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+              <span class="btn btn-sm btn-outline-primary btn-arrow">Đọc thêm</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+<% } %>

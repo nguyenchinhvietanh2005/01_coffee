@@ -1,0 +1,66 @@
+<section class="page-hero full-bleed mb-4 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">About</div>
+        <h1 class="page-title intro-item">Về 0.1 Coffee</h1>
+        <p class="page-sub intro-item">Một góc nhỏ để bạn nạp năng lượng: cà phê ngon, đồ ăn vặt vui, trải nghiệm mượt.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a class="btn btn-sm btn-outline-primary btn-arrow" href="/products?category=all">Xem sản phẩm</a>
+        <a class="btn btn-sm btn-outline-secondary" href="/contact">Liên hệ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="row g-3">
+    <div class="col-12 col-lg-7" data-animate="fade-up">
+      <div class="card p-3 p-md-4 tilt-card">
+        <h2 class="h4 mb-2">Tụi mình làm gì?</h2>
+        <p class="text-muted mb-3">Tiệm tập trung vào các món dễ uống, cân bằng vị và “ăn khớp” với nhịp sống nhanh: chọn món → thêm giỏ → checkout.</p>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <div class="mini-feature">
+              <div class="mini-feature-title">Nguyên liệu & quy trình</div>
+              <div class="mini-feature-text">Ưu tiên hương vị ổn định, đóng gói gọn gàng.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="mini-feature">
+              <div class="mini-feature-title">Menu rõ ràng</div>
+              <div class="mini-feature-text">Dễ tìm, dễ chọn, ít phải nghĩ nhiều.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="mini-feature">
+              <div class="mini-feature-title">Hỗ trợ nhanh</div>
+              <div class="mini-feature-text">Chatbot + form liên hệ để xử lý nhanh.</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="mini-feature">
+              <div class="mini-feature-title">Trải nghiệm premium</div>
+              <div class="mini-feature-text">Smooth scroll, hover, reveal, parallax nhẹ.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5" data-animate="fade-up" data-delay="90">
+      <div class="card p-3 p-md-4 tilt-card">
+        <h2 class="h5 mb-2">Thông tin cửa hàng</h2>
+        <div class="text-muted mb-3">(Lấy từ cấu hình chatbot)</div>
+        <div class="vstack gap-2">
+          <div><strong>Giờ mở cửa:</strong> <span class="text-muted"><%= (chatbotConfig && chatbotConfig.hoursText) ? chatbotConfig.hoursText : '07:00–22:00' %></span></div>
+          <div><strong>Địa chỉ:</strong> <span class="text-muted"><%= (chatbotConfig && chatbotConfig.addressText) ? chatbotConfig.addressText : '(cập nhật trong Admin → Chatbot)' %></span></div>
+          <div><strong>Điện thoại:</strong> <span class="text-muted"><%= (chatbotConfig && chatbotConfig.phoneText) ? chatbotConfig.phoneText : '(cập nhật trong Admin → Chatbot)' %></span></div>
+        </div>
+        <hr class="my-3" />
+        <div class="text-muted">Bạn muốn góp ý hoặc hợp tác? Nhắn tụi mình ở trang Liên hệ.</div>
+      </div>
+    </div>
+  </div>
+</section>

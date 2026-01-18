@@ -1,0 +1,9 @@
+{
+  "name": "binhlo-workspace",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix coffee-shop start",
+    "smoke-test": "npm --prefix coffee-shop run smoke-test",
+    "reset-db": "npm --prefix coffee-shop run reset-db"
+  }
+}

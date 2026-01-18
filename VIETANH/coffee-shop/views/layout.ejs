@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><%= (typeof title !== 'undefined' ? title : '0.1 Coffee') %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body class="bg-light">
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link visually-hidden-focusable" href="#main-content">Bỏ qua tới nội dung</a>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">0.1 Coffee</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="/products?category=all">Sản phẩm</a>
+            </li>
+            <!-- category compact select moved to homepage next to 'Danh mục' -->
+            <li class="nav-item"><a class="nav-link" href="/news">Tin tức</a></li>
+            <li class="nav-item"><a class="nav-link" href="/contact">Liên hệ</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about">Về tiệm</a></li>
+            <li class="nav-item"><a class="nav-link" href="/wishlist">Yêu thích</a></li>
+          </ul>
+          <ul class="navbar-nav">
+            <% if (!currentUser) { %>
+              <li class="nav-item"><a class="nav-link" href="/auth/login">Đăng nhập</a></li>
+              <li class="nav-item"><a class="nav-link" href="/auth/register">Đăng ký</a></li>
+            <% } else { %>
+              <% if (currentUser && currentUser.role === 'admin') { %>
+                <li class="nav-item d-flex align-items-center me-2">
+                  <a class="btn btn-sm btn-outline-light" href="/admin">Dashboard</a>
+                </li>
+              <% } %>
+              <li class="nav-item dropdown d-flex align-items-center">
+                <a class="nav-link" href="/account"><%= currentUser.name %></a>
+                <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                  <li><a class="dropdown-item" href="/account">Thông tin</a></li>
+                  <% if (currentUser && currentUser.role === 'admin') { %>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="/admin">Quản trị</a></li>
+                    <li><a class="dropdown-item" href="/admin/account">Tài khoản Admin</a></li>
+                    <li><a class="dropdown-item" href="/admin/chatbot">Cấu hình Chatbot</a></li>
+                  <% } %>
+                  <li><hr class="dropdown-divider"></li>
+                  <li>
+                    <form method="post" action="/account/delete" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tài khoản? Tác vụ này không thể hoàn tác.');" style="display:inline">
+                      <button class="dropdown-item text-danger" type="submit">Xóa tài khoản</button>
+                    </form>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="/auth/logout">Đăng xuất</a></li>
+                </ul>
+              </li>
+              <!-- logout moved into account page per UX request -->
+            <% } %>
+            <li class="nav-item">
+              <a class="nav-link position-relative" href="/cart">
+                Giỏ hàng
+                <% if (cartCount && cartCount > 0) { %>
+                  <span class="badge bg-danger position-absolute" style="top:0;right:0;transform:translate(50%,-30%);"><%= cartCount %></span>
+                <% } %>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      <% if (typeof flash !== 'undefined' && flash && flash.message) { %>
+        <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+          <div id="flashToast" class="toast align-items-center text-bg-<%= (flash.type === 'error' || flash.type === 'danger') ? 'danger' : 'success' %> border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="1600">
+            <div class="d-flex">
+              <div class="toast-body"><%= flash.message %></div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button>
+            </div>
+          </div>
+        </div>
+      <% } %>
+      <main id="main-content">
+        <%- body %>
+      </main>
+    </div>
+
+    <%- include('partials/chatbot') %>
+
+    <div class="quick-actions" aria-label="Quick actions">
+      <button type="button" class="qa-btn" data-back-to-top aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+    </div>
+
+    <footer class="site-footer mt-4">
+      <div class="container py-4">
+        <div class="row g-4">
+          <div class="col-12 col-lg-4">
+            <div class="footer-brand">0.1 Coffee</div>
+            <div class="footer-muted">Coffee • Snacks • Good mood everyday</div>
+            <div class="footer-muted mt-2">
+              <div><strong>Giờ mở cửa:</strong> <%= (chatbotConfig && chatbotConfig.hoursText) ? chatbotConfig.hoursText : '07:00–22:00' %></div>
+              <div><strong>Địa chỉ:</strong> <%= (chatbotConfig && chatbotConfig.addressText) ? chatbotConfig.addressText : '(cập nhật trong Admin → Chatbot)' %></div>
+              <div><strong>Điện thoại:</strong> <%= (chatbotConfig && chatbotConfig.phoneText) ? chatbotConfig.phoneText : '(cập nhật trong Admin → Chatbot)' %></div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-2">
+            <div class="footer-title">Menu</div>
+            <ul class="footer-links">
+              <li><a href="/products?category=all">Sản phẩm</a></li>
+              <li><a href="/catalog">Danh mục</a></li>
+              <li><a href="/wishlist">Yêu thích</a></li>
+              <li><a href="/cart">Giỏ hàng</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <div class="footer-title">Thông tin</div>
+            <ul class="footer-links">
+              <li><a href="/about">Về tiệm</a></li>
+              <li><a href="/news">Tin tức</a></li>
+              <li><a href="/contact">Liên hệ</a></li>
+              <li><a href="/sitemap">Sitemap</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-lg-4">
+            <div class="footer-title">Bản đồ</div>
+            <% 
+              const rawAddr = (chatbotConfig && chatbotConfig.addressText) ? String(chatbotConfig.addressText) : '';
+              const addr = rawAddr && !/c\u1EADp\s*nh\u1EADt|update/i.test(rawAddr) ? rawAddr : '0.1 Coffee';
+              const embedUrl = (chatbotConfig && chatbotConfig.mapEmbedUrl) ? String(chatbotConfig.mapEmbedUrl) : '';
+              const mapSrc = embedUrl || ('https://www.google.com/maps?q=' + encodeURIComponent(addr) + '&output=embed');
+              const mapLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
+            %>
+            <div class="footer-map mt-2">
+              <iframe
+                title="Bản đồ"
+                src="<%= mapSrc %>"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="footer-muted mt-2" style="font-size:12px">
+              <a href="<%= mapLink %>" target="_blank" rel="noopener">Mở Google Maps</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom mt-4">
+          <div class="footer-muted">© 2026 0.1 Coffee</div>
+          <div class="footer-muted">Made with Coffee Luxury theme</div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js" crossorigin="anonymous"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/home.js"></script>
+    <script src="/js/category-select.js"></script>
+    <script src="/js/chatbot.js"></script>
+  </body>
+</html>
+

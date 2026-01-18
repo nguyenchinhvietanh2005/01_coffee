@@ -1,0 +1,250 @@
+<section class="page-hero full-bleed mb-3 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">Chi tiết món</div>
+        <% const displayTitle = String(product.name || '').replace(/\s*\((M|L)\)\s*$/i, '').trim(); %>
+        <h1 class="page-title intro-item"><%= displayTitle || product.name %></h1>
+        <p class="page-sub intro-item">Chọn size, topping, độ ngọt — thao tác gọn, look premium.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a href="/products?category=all" class="btn btn-sm btn-outline-secondary">Quay lại</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="product-detail-page" data-product-detail data-base-price="<%= parseFloat(product.price) || 0 %>">
+  <div class="container">
+    <div class="pd-head mb-3">
+      <div class="pd-breadcrumb" data-animate="fade-up">
+        <a href="/products?category=all">Sản phẩm</a>
+        <span class="muted-small">/</span>
+        <a href="/products?category=<%= (product.Category && product.Category.slug) ? product.Category.slug : 'all' %>"><%= product.Category ? product.Category.name : 'Khác' %></a>
+        <span class="muted-small">/</span>
+        <span class="fw-semibold"><%= displayTitle || product.name %></span>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-6">
+        <div class="pd-media-sticky">
+          <div class="pd-media-card tilt-card" data-animate="fade-up">
+            <div class="pd-media-frame">
+              <img loading="lazy" class="pd-media-img" src="<%= product.imageUrl || '/images/placeholder.svg' %>" alt="<%= product.name %>" />
+            </div>
+            <div class="pd-media-badges">
+              <% const sold = (typeof soldQty !== 'undefined' ? soldQty : (product.salesCount || 0)); %>
+              <span class="badge badge-coffee">Danh mục: <%= product.Category ? product.Category.name : 'Khác' %></span>
+              <span class="badge bg-light text-dark border">Đã bán: <%= sold %></span>
+            </div>
+          </div>
+
+          <% if (product.description) { %>
+            <details class="pd-details mt-3" data-animate="fade-up" data-delay="80">
+              <summary class="pd-details-summary">Mô tả sản phẩm</summary>
+              <div class="pd-details-body"><%= product.description %></div>
+            </details>
+          <% } %>
+
+          <div class="pd-trust mt-3" data-animate="fade-up" data-delay="140">
+            <span class="pd-trust-pill">Pha tươi mỗi ngày</span>
+            <span class="pd-trust-pill">Đóng gói gọn gàng</span>
+            <a class="pd-trust-pill" href="/contact">Cần hỗ trợ?</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="pd-buy-sticky">
+        <div class="product-detail-card pd-buy-card" data-animate="fade-up" data-delay="60">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+              <h2 class="pd-title mb-1"><%= displayTitle || product.name %></h2>
+              <p class="pd-meta text-muted mb-0">Tuỳ chỉnh theo gu của bạn, tổng sẽ cập nhật theo lựa chọn.</p>
+            </div>
+            <div class="text-end">
+              <% const avg = (typeof ratingAvg !== 'undefined' ? ratingAvg : 0); %>
+              <% const cnt = (typeof ratingCount !== 'undefined' ? ratingCount : 0); %>
+              <div class="rating" aria-label="Đánh giá">
+                <span class="stars" style="--rating:<%= avg %>"></span>
+                <span class="muted-small"><%= avg %> (<%= cnt %>)</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-3" />
+
+          <div class="price-box mt-2 pd-price-box">
+            <div class="row g-2 align-items-center">
+              <div class="col-6">
+                <div class="muted-small">Giá gốc</div>
+                <div class="h5 mb-0" data-base-price><%= product.price.toLocaleString() %> VND</div>
+              </div>
+              <div class="col-6">
+                <div class="muted-small">Topping</div>
+                <div class="h6 mb-0" data-toppings-total>0 VND</div>
+              </div>
+              <div class="col-12"><hr class="my-2" /></div>
+              <div class="col-12 d-flex align-items-center justify-content-between">
+                <div class="muted-small">Tạm tính</div>
+                <div class="h4 mb-0 text-accent" data-total-price><%= product.price.toLocaleString() %> VND</div>
+              </div>
+            </div>
+          </div>
+
+          <form method="post" action="/cart/add/<%= product.id %>" class="mt-3">
+            <input type="hidden" name="buyNow" value="0" />
+
+            <div class="pd-block">
+              <label class="form-label">Số lượng</label>
+                <div class="qty-stepper">
+                  <button type="button" class="btn btn-outline-secondary" data-qty-minus>-</button>
+                  <input type="number" name="qty" value="1" min="1" class="form-control" />
+                  <button type="button" class="btn btn-outline-secondary" data-qty-plus>+</button>
+                </div>
+            </div>
+
+            <% 
+              let sizes = [];
+              if (product.availableSizes) {
+                try { sizes = JSON.parse(product.availableSizes); } catch(e){ sizes = []; }
+              }
+              const legacySizes = (typeof sizeVariants !== 'undefined' && Array.isArray(sizeVariants)) ? sizeVariants : [];
+              const showSizes = (Array.isArray(sizes) && sizes.length) || (legacySizes && legacySizes.length);
+            %>
+            <% if (showSizes) { %>
+              <div class="pd-block">
+                <label class="form-label">Kích cỡ</label>
+                <div class="chip-group" data-size-picker>
+                  <% if (legacySizes && legacySizes.length) { %>
+                    <input type="hidden" name="variantProductId" value="<%= product.id %>" />
+                    <% legacySizes.forEach((v, idx)=>{ const sid = 'size-legacy-' + idx; const checked = String(product.id) === String(v.productId); %>
+                      <input type="radio" class="btn-check" name="size" id="<%= sid %>" autocomplete="off" value="<%= v.size %>" data-variant-product-id="<%= v.productId %>" data-variant-price="<%= v.price %>" <%= checked ? 'checked' : '' %>>
+                      <label class="chip" for="<%= sid %>"><%= v.size %> <span class="muted-small">(<%= Math.round(v.price).toLocaleString('vi-VN') %>)</span></label>
+                    <% }) %>
+                  <% } else { %>
+                    <input type="hidden" name="size" value="" />
+                    <% sizes.forEach((s, idx)=>{ const sid = 'size-' + idx; %>
+                      <input type="radio" class="btn-check" name="size" id="<%= sid %>" autocomplete="off" value="<%= s %>">
+                      <label class="chip" for="<%= sid %>"><%= s %></label>
+                    <% }) %>
+                  <% } %>
+                </div>
+              </div>
+            <% } %>
+
+            <% // available toppings slugs for this product (optional)
+              let avail = null;
+              if (product.availableToppings) {
+                try { avail = JSON.parse(product.availableToppings); } catch (e) { avail = []; }
+              }
+              const catalog = (typeof toppingsCatalog !== 'undefined' && toppingsCatalog) ? toppingsCatalog : [];
+              const visibleTops = avail ? catalog.filter(t => avail.includes(t.slug)) : catalog;
+            %>
+            <% if (visibleTops && visibleTops.length) { %>
+              <details class="pd-details pd-toppings mb-3" open>
+                <summary class="pd-details-summary">Topping (tùy chọn)</summary>
+                <div class="pd-details-body">
+                  <div class="chip-grid">
+                    <% visibleTops.forEach(t => { const tid = 'top-' + t.slug; %>
+                      <input class="btn-check" type="checkbox" name="toppings" value="<%= t.slug %>" id="<%= tid %>" data-price="<%= t.price %>">
+                      <label class="chip" for="<%= tid %>"><%= t.name %> <span class="muted-small">(+<%= t.price.toLocaleString() %>)</span></label>
+                    <% }) %>
+                  </div>
+                  <div class="muted-small mt-2">Gợi ý gọi kèm:</div>
+                  <div class="addon-row">
+                    <% visibleTops.slice(0, 4).forEach(t => { %>
+                      <button type="button" class="btn btn-sm btn-outline-primary" data-quick-addon="<%= t.slug %>">+ <%= t.name %></button>
+                    <% }) %>
+                  </div>
+                </div>
+              </details>
+            <% } %>
+
+            <div class="pd-block">
+              <label class="form-label d-block mb-2">Độ ngọt</label>
+              <div class="btn-group flex-wrap" role="group" aria-label="Độ ngọt">
+                <% const sweetOptions = ['', '0%','25%','50%','75%','100%']; %>
+                <% sweetOptions.forEach((s, idx) => { const id = 'sweet-' + idx; %>
+                  <input type="radio" class="btn-check" name="sweetness" id="<%= id %>" autocomplete="off" value="<%= s %>">
+                  <label class="btn btn-outline-secondary" for="<%= id %>"><%= s === '' ? 'Bình thường' : s %></label>
+                <% }) %>
+              </div>
+            </div>
+
+            <div class="pd-cta-row">
+              <button class="btn btn-primary btn-lg" type="submit">Thêm vào giỏ</button>
+              <button class="btn btn-success btn-lg" type="submit" data-buy-now>Mua ngay</button>
+              <button
+                type="button"
+                class="btn btn-outline-primary btn-lg"
+                data-wishlist-toggle
+                data-product-id="<%= product.id %>"
+                data-product-slug="<%= product.slug %>"
+                data-product-name="<%= displayTitle || product.name %>"
+                data-product-price="<%= product.price %>"
+                data-product-image="<%= product.imageUrl || '/images/placeholder.svg' %>"
+                data-product-category="<%= product.Category ? product.Category.name : '' %>"
+                aria-pressed="false"
+                title="Thêm vào yêu thích"
+              >♥ Yêu thích</button>
+              <a href="/products?category=all" class="btn btn-outline-secondary btn-lg">Tiếp tục mua</a>
+            </div>
+          </form>
+        </div>
+        </div>
+      </div>
+    </div>
+
+      <% if (related && related.length) { %>
+        <div class="pd-bottom mt-4" data-animate="fade-up">
+          <% const tabScope = 'pd-' + String(product.id || 'x'); %>
+          <ul class="nav nav-pills gap-2" role="tablist">
+            <% if (related && related.length) { %>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-related-<%= tabScope %>" data-bs-toggle="tab" data-bs-target="#pane-related-<%= tabScope %>" type="button" role="tab" aria-controls="pane-related-<%= tabScope %>" aria-selected="true">Liên quan</button>
+              </li>
+            <% } %>
+            <li class="ms-auto">
+              <a class="btn btn-sm btn-outline-primary" href="/products?category=all">Xem tất cả</a>
+            </li>
+          </ul>
+
+          <div class="tab-content mt-2">
+            <% if (related && related.length) { %>
+              <div class="tab-pane fade show active" id="pane-related-<%= tabScope %>" role="tabpanel" aria-labelledby="tab-related-<%= tabScope %>" tabindex="0">
+                <% 
+                  const relatedUnique = [];
+                  const relatedSeen = new Set();
+                  related.forEach((r) => {
+                    const base = String(r.name || '').replace(/\s*\((M|L)\)\s*$/i, '').trim();
+                    const key = (base || String(r.name || '')).toLowerCase();
+                    if (relatedSeen.has(key)) return;
+                    relatedSeen.add(key);
+                    relatedUnique.push({ r, displayName: base || String(r.name || '') });
+                  });
+                %>
+                <div class="row g-2">
+                  <% relatedUnique.slice(0, 4).forEach(({ r, displayName }) => { %>
+                    <div class="col-6 col-md-3">
+                      <div class="card h-100 product-card-peak tilt-card">
+                        <img loading="lazy" src="<%= r.imageUrl || '/images/placeholder.svg' %>" class="card-img-top" alt="<%= displayName %>">
+                        <div class="card-body py-2">
+                          <h6 class="card-title mb-1"><a href="/products/<%= r.slug %>"><%= displayName %></a></h6>
+                          <p class="text-primary mb-0"><%= r.price.toLocaleString() %> VND</p>
+                        </div>
+                      </div>
+                    </div>
+                  <% }) %>
+                </div>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+
+      <script src="/js/product-detail.js"></script>
+    
+  </div>
+</div>

@@ -1,0 +1,158 @@
+<section class="page-hero full-bleed mb-4 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">Checkout</div>
+        <h1 class="page-title intro-item">Giỏ hàng</h1>
+        <p class="page-sub intro-item">Cập nhật số lượng, kiểm tra tổng, rồi đặt hàng.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a class="btn btn-sm btn-outline-secondary" href="/products?category=all">Tiếp tục mua</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%
+  const formatVnd = (n) => {
+    const v = Math.round(Number(n) || 0);
+    return v.toLocaleString('vi-VN') + ' VND';
+  };
+%>
+
+<% if (!items.length) { %>
+  <div class="card p-4 text-center">
+    <div class="h5 mb-2">Giỏ hàng đang trống</div>
+    <div class="text-muted mb-3">Hãy chọn vài món bạn thích và quay lại thanh toán.</div>
+    <a class="btn btn-primary" href="/products?category=all">Xem sản phẩm</a>
+  </div>
+<% } else { %>
+  <div class="card p-3 mb-3 tilt-card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th class="text-nowrap">Giá</th>
+            <th style="width:220px">Số lượng</th>
+            <th class="text-nowrap">Thành tiền</th>
+            <th style="width:92px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% items.forEach(i=>{ %>
+            <tr>
+              <td>
+                <div class="fw-semibold"><%= i.product.name %></div>
+                <% if (i.variantText) { %>
+                  <div class="muted-small"><%= i.variantText %></div>
+                <% } %>
+              </td>
+              <td class="text-nowrap"><%= (i.unitPrice || i.product.price) %></td>
+              <td>
+                <form method="post" action="/cart/update" class="d-flex align-items-center gap-2">
+                  <input type="hidden" name="key" value="<%= i.id ? ('db:' + i.id) : i.key %>" />
+                  <input class="form-control form-control-sm" type="number" name="qty" value="<%= i.quantity %>" min="0" style="width:88px" />
+                  <button class="btn btn-sm btn-primary">Cập nhật</button>
+                </form>
+              </td>
+              <td class="text-nowrap"><%= i.subtotal %></td>
+              <td class="text-end">
+                <form method="post" action="/cart/remove">
+                  <input type="hidden" name="key" value="<%= i.id ? ('db:' + i.id) : i.key %>" />
+                  <button class="btn btn-sm btn-outline-danger">Xóa</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-5">
+      <div class="card p-3 tilt-card" style="position:sticky;top:92px">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <div class="text-muted">Tổng thanh toán</div>
+          <div class="h4 mb-0 text-accent"><%= formatVnd(total) %></div>
+        </div>
+
+        <div class="small text-muted">
+          <div class="d-flex justify-content-between"><span>Tạm tính</span><span><%= formatVnd(subtotal) %></span></div>
+          <div class="d-flex justify-content-between"><span>Giảm giá</span><span>- <%= formatVnd(discountAmount) %></span></div>
+          <div class="d-flex justify-content-between"><span>Phí giao hàng</span><span><%= formatVnd(shippingFee) %></span></div>
+        </div>
+        <hr class="my-3" />
+
+        <div class="mb-3">
+          <div class="fw-semibold mb-2">Mã giảm giá</div>
+          <form method="post" action="/cart/voucher" class="d-flex gap-2">
+            <input
+              class="form-control form-control-sm"
+              name="voucherCode"
+              placeholder="Nhập mã (vd: COFFEE11)"
+              value="<%= voucherCode || '' %>"
+              autocomplete="off"
+            />
+            <button class="btn btn-sm btn-primary" type="submit">Áp dụng</button>
+          </form>
+          <% if (voucherCode) { %>
+            <form method="post" action="/cart/voucher" class="mt-2">
+              <input type="hidden" name="voucherCode" value="" />
+              <button class="btn btn-sm btn-outline-danger" type="submit">Xóa mã</button>
+            </form>
+          <% } %>
+          <% if (voucherMessage) { %>
+            <div class="small text-muted mt-2"><%= voucherMessage %></div>
+          <% } %>
+        </div>
+
+        <div>
+          <div class="fw-semibold mb-2">Giao hàng</div>
+          <form method="post" action="/cart/shipping" class="d-grid gap-2">
+            <% (shippingMethods || []).forEach(m => { %>
+              <label class="d-flex align-items-center justify-content-between gap-2" style="cursor:pointer">
+                <span class="d-flex align-items-center gap-2">
+                  <input class="form-check-input" type="radio" name="shippingMethod" value="<%= m.key %>" <%= (shippingMethod === m.key) ? 'checked' : '' %> />
+                  <span><%= m.label %></span>
+                </span>
+                <span class="text-muted small"><%= formatVnd(m.fee) %></span>
+              </label>
+            <% }) %>
+            <button class="btn btn-sm btn-outline-primary" type="submit">Cập nhật giao hàng</button>
+          </form>
+          <% if (Number(shippingFee) === 0) { %>
+            <div class="small text-muted mt-2">
+              <% if (freeShipReason === 'voucher') { %>
+                Đang được miễn phí giao hàng (voucher).
+              <% } else if (freeShipReason === 'threshold') { %>
+                Đang được miễn phí giao hàng (đạt mức freeship).
+              <% } else { %>
+                Đang được miễn phí giao hàng.
+              <% } %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <div class="card p-3 tilt-card">
+        <h3 class="h5 mb-3">Thanh toán</h3>
+        <form method="post" action="/cart/checkout" class="row g-2">
+          <div class="col-12">
+            <input class="form-control" name="address" placeholder="Địa chỉ giao hàng" required />
+          </div>
+          <div class="col-12">
+            <input class="form-control" name="phone" placeholder="Số điện thoại" required />
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-success" type="submit">Đặt hàng</button>
+            <a class="btn btn-outline-secondary" href="/products?category=all">Thêm sản phẩm</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<% } %>

@@ -1,0 +1,181 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h1>Admin Dashboard</h1>
+    <div>
+      <a class="btn btn-outline-secondary" href="/admin/menu">Menu</a>
+      <a class="btn btn-outline-secondary" href="/admin/orders">Đơn hàng</a>
+      <a class="btn btn-outline-secondary" href="/admin/users">Người dùng</a>
+      <a class="btn btn-outline-secondary" href="/admin/news">Tin tức</a>
+      <a class="btn btn-outline-secondary" href="/admin/chatbot">Chatbot</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Người dùng</h3>
+      <div class="h2"><%= counts.users %></div>
+    </div>
+    <div class="card">
+      <h3>Sản phẩm</h3>
+      <div class="h2"><%= counts.products %></div>
+    </div>
+    <div class="card">
+      <h3>Đơn hàng</h3>
+      <div class="h2"><%= counts.orders %></div>
+    </div>
+    <div class="card">
+      <h3>Tin tức</h3>
+      <div class="h2"><%= counts.news %></div>
+    </div>
+    <div class="card">
+      <h3>Doanh thu</h3>
+      <div class="h2"><%= (stats && typeof stats.totalRevenue !== 'undefined') ? stats.totalRevenue : 0 %></div>
+      <div class="text-muted" style="font-size:12px">Tổng từ tất cả đơn hàng</div>
+    </div>
+    <div class="card">
+      <h3>Đơn chờ xử lý</h3>
+      <div class="h2"><%= (stats && typeof stats.pendingOrders !== 'undefined') ? stats.pendingOrders : 0 %></div>
+      <div class="text-muted" style="font-size:12px">status = pending</div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-3">
+    <div class="col-12">
+      <div class="card p-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <div>
+            <h3 class="mb-0">Doanh thu theo ngày</h3>
+            <div class="text-muted" style="font-size:12px">
+              <% const st = (charts && charts.statusFilter) ? charts.statusFilter : 'completed'; %>
+              Hiển thị: <strong><%= st === 'all' ? 'Tất cả đơn' : 'Chỉ đơn completed' %></strong>
+              — Tổng <%= (charts && charts.daily && charts.daily.days) ? charts.daily.days : 0 %> ngày: <strong><%= (charts && charts.daily && charts.daily.totalRevenue) ? charts.daily.totalRevenue.toLocaleString() : 0 %></strong>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <div class="d-flex align-items-center gap-2">
+              <label class="text-muted" style="font-size:12px" for="chartDays">Ngày</label>
+              <select class="form-select form-select-sm" id="chartDays" style="width:120px">
+                <% const currentDays = (charts && charts.daily && charts.daily.days) ? charts.daily.days : 14; %>
+                <% [7, 14, 30, 60, 90].forEach((d) => { %>
+                  <option value="<%= d %>" <%= (parseInt(currentDays,10) === d) ? 'selected' : '' %>><%= d %> ngày</option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <label class="text-muted" style="font-size:12px" for="chartMonths">Tháng</label>
+              <select class="form-select form-select-sm" id="chartMonths" style="width:120px">
+                <% const currentMonths = (charts && charts.monthly && charts.monthly.months) ? charts.monthly.months : 12; %>
+                <% [3, 6, 12, 18, 24].forEach((m) => { %>
+                  <option value="<%= m %>" <%= (parseInt(currentMonths,10) === m) ? 'selected' : '' %>><%= m %> tháng</option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="btn-group btn-group-sm" role="group" aria-label="Bộ lọc doanh thu">
+              <a class="btn <%= (!charts || charts.statusFilter !== 'all') ? 'btn-primary' : 'btn-outline-primary' %>" href="/admin?status=completed&days=<%= currentDays %>&months=<%= currentMonths %>">Completed</a>
+              <a class="btn <%= (charts && charts.statusFilter === 'all') ? 'btn-primary' : 'btn-outline-primary' %>" href="/admin?status=all&days=<%= currentDays %>&months=<%= currentMonths %>">All</a>
+            </div>
+          </div>
+        </div>
+        <div class="admin-chart-wrap" style="height:300px">
+          <canvas class="admin-chart-canvas" id="revDaily"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <h3 class="mb-0">Doanh thu theo tháng</h3>
+          <div class="text-muted" style="font-size:12px">Tổng <%= (charts && charts.monthly && charts.monthly.months) ? charts.monthly.months : 0 %> tháng: <strong><%= (charts && charts.monthly && charts.monthly.totalRevenue) ? charts.monthly.totalRevenue.toLocaleString() : 0 %></strong></div>
+        </div>
+        <div class="admin-chart-wrap mt-2" style="height:260px">
+          <canvas class="admin-chart-canvas" id="revMonthly"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card p-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <h3 class="mb-0">Số đơn theo ngày</h3>
+          <div class="text-muted" style="font-size:12px">Cùng bộ lọc như doanh thu</div>
+        </div>
+        <div class="admin-chart-wrap mt-2" style="height:260px">
+          <canvas class="admin-chart-canvas" id="ordersDaily"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mt-3">
+    <div class="col-12 col-lg-7">
+      <div class="card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="mb-0">Đơn hàng gần đây</h3>
+          <a class="btn btn-sm btn-outline-secondary" href="/admin/orders">Xem tất cả</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Khách</th>
+                <th>Trạng thái</th>
+                <th class="text-end">Tổng</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!recentOrders || !recentOrders.length) { %>
+                <tr><td colspan="5" class="text-muted text-center py-3">Chưa có đơn hàng</td></tr>
+              <% } %>
+              <% (recentOrders || []).forEach((o) => { %>
+                <tr>
+                  <td><%= o.id %></td>
+                  <td><%= o.User ? o.User.email : ('user#' + o.userId) %></td>
+                  <td><span class="badge bg-secondary"><%= o.status %></span></td>
+                  <td class="text-end"><%= o.totalAmount %></td>
+                  <td class="text-end"><a class="btn btn-sm btn-primary" href="/admin/orders/<%= o.id %>">Xem</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="mb-0">Top bán chạy</h3>
+          <a class="btn btn-sm btn-outline-secondary" href="/admin/menu">Quản lý menu</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th class="text-end">SL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!topProducts || !topProducts.length) { %>
+                <tr><td colspan="2" class="text-muted text-center py-3">Chưa đủ dữ liệu</td></tr>
+              <% } %>
+              <% (topProducts || []).forEach((row) => { %>
+                <tr>
+                  <td><%= row.name %></td>
+                  <td class="text-end"><%= row.totalQty %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminChartsData" data-json="<%- encodeURIComponent(JSON.stringify(charts || {})) %>" hidden></div>
+  <script src="/vendor/chartjs/chart.umd.js"></script>
+  <script src="/js/admin.js"></script>

@@ -1,0 +1,68 @@
+<h2><%= product ? 'Sửa sản phẩm' : 'Thêm sản phẩm' %></h2>
+<% if (typeof errors !== 'undefined' && errors.length) { %>
+  <div class="alert alert-danger">
+    <ul>
+      <% errors.forEach(e => { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+<form method="post" enctype="multipart/form-data" action="<%= product ? ('/admin/products/' + product.id + '/edit') : '/admin/products/new' %>">
+  <div class="mb-3">
+    <label class="form-label">Tên</label>
+    <input class="form-control" name="name" value="<%= product ? product.name : '' %>" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Slug</label>
+    <input class="form-control" name="slug" value="<%= product ? product.slug : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Mô tả</label>
+    <textarea class="form-control" name="description"><%= product ? product.description : '' %></textarea>
+  </div>
+  <div class="row">
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Giá</label>
+      <input class="form-control" name="price" value="<%= product ? product.price : '' %>" />
+    </div>
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Kích cỡ (comma-separated, ví dụ: M,L)</label>
+      <input class="form-control" name="availableSizes" value="<%= product && product.availableSizes ? (typeof product.availableSizes === 'string' ? product.availableSizes : JSON.stringify(product.availableSizes)) : '' %>" />
+    </div>
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Topping có sẵn (comma-separated slugs)</label>
+      <input class="form-control" name="availableToppings" value="<%= product && product.availableToppings ? (typeof product.availableToppings === 'string' ? product.availableToppings : JSON.stringify(product.availableToppings)) : '' %>" />
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Ảnh (URL)</label>
+      <input class="form-control mb-2" name="imageUrl" placeholder="https://... hoặc /uploads/..." value="<%= product ? product.imageUrl : '' %>" />
+      <div class="form-text mb-2">Bạn có thể dán URL hoặc upload ảnh. Nếu upload, hệ thống sẽ dùng ảnh upload ưu tiên.</div>
+      <input class="form-control" type="file" name="imageFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" />
+      <% if (product && product.imageUrl) { %>
+        <div class="mt-2 d-flex align-items-start gap-3">
+          <img src="<%= product.imageUrl %>" alt="" style="max-width:150px;max-height:120px;object-fit:cover;border-radius:12px;border:1px solid rgba(0,0,0,0.08);" />
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="removeImage" id="removeImage" />
+            <label class="form-check-label" for="removeImage">Xoá ảnh hiện tại</label>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Danh mục</label>
+    <select class="form-select" name="categoryId">
+      <option value="">-- Chọn --</option>
+      <% categories.forEach(c=>{ %>
+        <option value="<%= c.id %>" <%= product && product.CategoryId==c.id ? 'selected' : '' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="isFeatured" id="isFeatured" <%= product && product.isFeatured ? 'checked' : '' %> />
+    <label class="form-check-label" for="isFeatured">Nổi bật</label>
+  </div>
+  <button class="btn btn-primary">Lưu</button>
+  <a class="btn btn-secondary" href="/admin/products">Hủy</a>
+</form>

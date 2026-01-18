@@ -1,0 +1,14 @@
+<div class="row g-3">
+  <div class="col-md-3">
+    <%- include('account_sidebar') %>
+  </div>
+  <div class="col-md-9">
+    <h2 class="mb-3">Thông tin tài khoản</h2>
+    <div class="card p-3">
+      <p><strong>Họ tên:</strong> <%= user.name %></p>
+      <p><strong>Email:</strong> <%= user.email %></p>
+      <p><strong>Điện thoại:</strong> <%= user.phone || '-' %></p>
+      <p class="mb-0"><strong>Địa chỉ:</strong> <%= user.address || '-' %></p>
+    </div>
+  </div>
+</div>

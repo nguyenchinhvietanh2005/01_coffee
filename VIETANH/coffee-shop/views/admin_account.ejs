@@ -1,0 +1,63 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Tài khoản Admin</h1>
+  <a class="btn btn-sm btn-outline-secondary" href="/admin">Về Dashboard</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="card p-3">
+      <h5 class="mb-2">Thông tin</h5>
+      <div class="text-muted small">Tên</div>
+      <div class="fw-bold mb-2"><%= currentUser ? currentUser.name : '' %></div>
+      <div class="text-muted small">Email</div>
+      <div class="fw-bold mb-2"><%= currentUser ? currentUser.email : '' %></div>
+      <div class="text-muted small">Quyền</div>
+      <div class="fw-bold">Admin</div>
+    </div>
+
+    <div class="card p-3 mt-3">
+      <h6 class="mb-2">Bảo mật</h6>
+      <div class="text-muted small">
+        Chỉ tài khoản admin mới truy cập được các chức năng quản trị.
+      </div>
+      <div class="mt-2">
+        <a class="btn btn-sm btn-outline-danger" href="/auth/logout">Đăng xuất</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <div class="card p-3">
+      <h5 class="mb-2">Chức năng dành riêng cho Admin</h5>
+      <div class="row g-2">
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-primary w-100" href="/admin/menu">Quản lý Menu (Danh mục + Sản phẩm)</a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-outline-primary w-100" href="/admin/chatbot">Cấu hình Chatbot</a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-outline-primary w-100" href="/admin/orders">Quản lý Đơn hàng</a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-outline-primary w-100" href="/admin/users">Quản lý Người dùng</a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-outline-primary w-100" href="/admin/news">Quản lý Tin tức</a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-outline-secondary w-100" href="/admin/categories">Quản lý Danh mục (cũ)</a>
+        </div>
+        <div class="col-12 col-md-6">
+          <a class="btn btn-sm btn-outline-secondary w-100" href="/admin/products">Quản lý Sản phẩm (cũ)</a>
+        </div>
+      </div>
+
+      <hr class="my-3" />
+
+      <div class="text-muted small">
+        Gợi ý: Bạn có thể dùng chatbot để thử luồng đặt món; phần quản trị vẫn độc lập và chỉ admin truy cập.
+      </div>
+    </div>
+  </div>
+</div>

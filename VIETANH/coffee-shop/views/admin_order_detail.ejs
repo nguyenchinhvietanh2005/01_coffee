@@ -1,0 +1,41 @@
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <h2 class="mb-0">Chi tiết đơn #<%= order.id %></h2>
+  <a class="btn btn-sm btn-outline-secondary" href="/admin/orders">Quay lại</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-7">
+    <div class="card p-3">
+      <p class="mb-1">Người mua: <strong><%= order.User ? order.User.name : 'Khách' %></strong> — <span class="text-muted">#<%= order.userId %></span></p>
+      <p class="mb-1">Trạng thái: <strong><%= order.status %></strong></p>
+      <p class="mb-0">Tổng: <strong class="text-primary"><%= (order.totalAmount||0).toLocaleString() %> VND</strong></p>
+    </div>
+
+    <div class="card p-3 mt-3">
+      <h5 class="mb-2">Mặt hàng</h5>
+      <ul class="mb-0">
+        <% order.OrderItems.forEach(it => { %>
+          <li><%= it.quantity %> x <%= it.Product ? it.Product.name : 'Sản phẩm' %> - <%= (it.subtotal||0).toLocaleString() %> VND</li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="card p-3">
+      <h5 class="mb-2">Cập nhật trạng thái</h5>
+      <form method="post" action="/admin/orders/<%= order.id %>/update" class="d-flex align-items-end gap-2 flex-wrap">
+        <div>
+          <label class="form-label">Trạng thái</label>
+          <select name="status" class="form-select" style="width:220px">
+            <option value="pending" <%= order.status==='pending' ? 'selected' : '' %>>pending</option>
+            <option value="processing" <%= order.status==='processing' ? 'selected' : '' %>>processing</option>
+            <option value="completed" <%= order.status==='completed' ? 'selected' : '' %>>completed</option>
+            <option value="cancelled" <%= order.status==='cancelled' ? 'selected' : '' %>>cancelled</option>
+          </select>
+        </div>
+        <button class="btn btn-primary">Cập nhật</button>
+      </form>
+    </div>
+  </div>
+</div>

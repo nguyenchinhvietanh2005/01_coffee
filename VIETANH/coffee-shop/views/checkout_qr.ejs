@@ -1,0 +1,113 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h1 class="h4 mb-1">Thanh toán QR</h1>
+          <div class="text-muted small">Quét mã QR để thanh toán, sau đó bấm “Tôi đã thanh toán” để hoàn tất đơn.</div>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="/cart">Quay lại giỏ</a>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-lg-5">
+          <div class="card p-3">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="fw-semibold">Số tiền cần thanh toán</div>
+              <div class="fw-bold"><%= Math.round(pending.totals.totalPayable || 0).toLocaleString('vi-VN') %> VND</div>
+            </div>
+            <div class="text-muted small mt-1">Mã tham chiếu: <span class="fw-semibold"><%= pending.ref %></span></div>
+
+            <div class="text-center mt-3">
+              <% if (pending.qr && pending.qr.staticUrl) { %>
+                <img src="<%= pending.qr.staticUrl %>" alt="QR thanh toán" style="width: 280px; height: 280px; object-fit: contain;" />
+              <% } else if (pending.qr && pending.qr.dataUrl) { %>
+                <img src="<%= pending.qr.dataUrl %>" alt="QR thanh toán" style="width: 280px; height: 280px; object-fit: contain;" />
+              <% } else { %>
+                <img src="/images/payment-qr.jpg" alt="QR thanh toán" style="width: 280px; height: 280px; object-fit: contain;" />
+                <div class="text-muted small mt-2">(Đang dùng QR tĩnh vì chưa tạo được QR tự động.)</div>
+              <% } %>
+            </div>
+
+            <div class="mt-3 small text-muted">
+              Gợi ý: mở app ngân hàng/ví điện tử → Quét QR → nhập/kiểm tra số tiền → xác nhận.
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+              <form method="post" action="/cart/checkout/confirm" class="flex-grow-1">
+                <button class="btn btn-success w-100" type="submit">Tôi đã thanh toán</button>
+              </form>
+              <form method="post" action="/cart/checkout/cancel">
+                <button class="btn btn-outline-danger" type="submit">Huỷ</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="card p-3">
+            <h2 class="h6 mb-2">Thông tin giao hàng</h2>
+            <div class="small">Địa chỉ: <span class="fw-semibold"><%= pending.address %></span></div>
+            <div class="small">SĐT: <span class="fw-semibold"><%= pending.phone %></span></div>
+
+            <hr />
+
+            <h2 class="h6 mb-2">Tóm tắt đơn hàng</h2>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th class="text-end">SL</th>
+                    <th class="text-end">Tạm tính</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% (pending.items || []).forEach(function(it){ %>
+                    <tr>
+                      <td>
+                        <div class="fw-semibold"><%= it.name %></div>
+                        <div class="text-muted small">
+                          <% if (it.size) { %>Size <%= it.size %><% } %>
+                          <% if (it.sweetness) { %><% if (it.size) { %> • <% } %>Ngọt: <%= it.sweetness %><% } %>
+                          <% if (it.toppings && it.toppings.length) { %>
+                            <span><% if (it.size || it.sweetness) { %> • <% } %>Topping: <%= it.toppings.join(', ') %></span>
+                          <% } %>
+                        </div>
+                      </td>
+                      <td class="text-end"><%= it.quantity %></td>
+                      <td class="text-end"><%= Math.round(it.subtotal || 0).toLocaleString('vi-VN') %> VND</td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between small">
+              <span>Tạm tính</span>
+              <span><%= Math.round(pending.totals.subtotal || 0).toLocaleString('vi-VN') %> VND</span>
+            </div>
+            <div class="d-flex justify-content-between small">
+              <span>Giảm giá</span>
+              <span>-<%= Math.round(pending.totals.discountAmount || 0).toLocaleString('vi-VN') %> VND</span>
+            </div>
+            <div class="d-flex justify-content-between small">
+              <span>Phí ship</span>
+              <span><%= Math.round(pending.totals.shippingFee || 0).toLocaleString('vi-VN') %> VND</span>
+            </div>
+            <div class="d-flex justify-content-between fw-bold mt-2">
+              <span>Tổng thanh toán</span>
+              <span><%= Math.round(pending.totals.totalPayable || 0).toLocaleString('vi-VN') %> VND</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info mt-3 mb-0">
+        Lưu ý: demo đang dùng nút “Tôi đã thanh toán” để xác nhận. Nếu bạn muốn kiểm tra giao dịch tự động (webhook), mình có thể tích hợp thêm.
+      </div>
+    </div>
+  </div>
+</div>

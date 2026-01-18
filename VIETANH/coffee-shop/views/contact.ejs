@@ -1,0 +1,105 @@
+<% const cfg = (typeof chatbotConfig !== 'undefined' && chatbotConfig) ? chatbotConfig : {}; %>
+
+<section class="page-hero full-bleed mb-4 no-reveal">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div>
+        <div class="page-eyebrow intro-item">Support</div>
+        <h1 class="page-title intro-item">Liên hệ</h1>
+        <p class="page-sub intro-item">Gửi lời nhắn — tụi mình phản hồi sớm nhất có thể.</p>
+      </div>
+      <div class="page-actions intro-item">
+        <a class="btn btn-sm btn-outline-secondary" href="/">Về trang chủ</a>
+        <a class="btn btn-sm btn-outline-primary btn-arrow" href="/products?category=all">Xem sản phẩm</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (typeof success !== 'undefined' && success) { %>
+  <div class="alert alert-success">Cảm ơn bạn, chúng tôi đã nhận được thông điệp.</div>
+<% } %>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-7">
+    <div class="card p-3 p-md-4 tilt-card">
+      <h5 class="mb-2">Gửi tin nhắn</h5>
+      <div class="text-muted mb-3">Vui lòng điền thông tin cơ bản để chúng tôi hỗ trợ nhanh.</div>
+
+      <form method="post" action="/contact">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Tên</label>
+            <input class="form-control" name="name" placeholder="Ví dụ: Nguyễn Văn A" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" placeholder="ten@email.com" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Nội dung</label>
+            <textarea class="form-control" name="message" rows="6" placeholder="Bạn cần tư vấn món nào / góp ý dịch vụ / hỏi về đơn hàng..." required></textarea>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mt-3">
+          <button class="btn btn-primary" type="submit">Gửi</button>
+          <a class="btn btn-outline-secondary" href="/news">Xem tin tức</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="card p-3 p-md-4 mb-3 tilt-card">
+      <h5 class="mb-2">Thông tin cửa hàng</h5>
+      <div class="text-muted mb-2">Bạn có thể liên hệ theo các kênh dưới đây.</div>
+      <div class="vstack gap-2">
+        <div><strong>Giờ mở cửa:</strong> <span class="text-muted"><%= cfg.hoursText || '07:00–22:00 (có thể thay đổi theo ngày lễ)' %></span></div>
+        <div><strong>Địa chỉ:</strong> <span class="text-muted"><%= cfg.addressText || '(cập nhật địa chỉ tại Admin → Chatbot)' %></span></div>
+        <div><strong>Điện thoại:</strong> <span class="text-muted"><%= cfg.phoneText || '(cập nhật SĐT tại Admin → Chatbot)' %></span></div>
+      </div>
+      <div class="mt-3">
+        <small class="text-muted">Mẹo: Bạn cũng có thể dùng chatbot ở góc màn hình để hỏi menu, giá, hoặc đặt món nhanh.</small>
+      </div>
+    </div>
+
+    <div class="card p-3 p-md-4 tilt-card">
+      <h5 class="mb-2">Câu hỏi thường gặp</h5>
+      <div class="accordion" id="contactFaq">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1c" aria-expanded="true" aria-controls="faq1c">
+              Bao lâu thì được phản hồi?
+            </button>
+          </h2>
+          <div id="faq1c" class="accordion-collapse collapse show" aria-labelledby="faq1">
+            <div class="accordion-body text-muted">Thông thường trong ngày làm việc. Nếu giờ cao điểm, phản hồi có thể chậm hơn một chút.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2c" aria-expanded="false" aria-controls="faq2c">
+              Mình có thể hỏi menu và giá ở đâu?
+            </button>
+          </h2>
+          <div id="faq2c" class="accordion-collapse collapse" aria-labelledby="faq2">
+            <div class="accordion-body text-muted">Bạn có thể xem mục Sản phẩm hoặc hỏi chatbot (ví dụ: “menu matcha”, “giá bạc xỉu”).</div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3c" aria-expanded="false" aria-controls="faq3c">
+              Có khuyến mãi gì không?
+            </button>
+          </h2>
+          <div id="faq3c" class="accordion-collapse collapse" aria-labelledby="faq3">
+            <div class="accordion-body text-muted">Bạn xem mục Tin tức/Thông báo để theo dõi ưu đãi mới nhất.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

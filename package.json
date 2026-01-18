@@ -1,0 +1,9 @@
+{
+  "name": "vietanh-workspace",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix VIETANH start",
+    "smoke-test": "npm --prefix VIETANH run smoke-test",
+    "reset-db": "npm --prefix VIETANH run reset-db"
+  }
+}

@@ -1,0 +1,37 @@
+<div class="chatbot" aria-live="polite">
+  <button type="button" class="chatbot-fab" id="chatbotFab" aria-label="Mở chatbot" aria-controls="chatbotPanel" aria-expanded="false">
+    <span class="chatbot-fab-dot" aria-hidden="true"></span>
+    Chat
+  </button>
+
+  <section class="chatbot-panel" id="chatbotPanel" aria-label="Cửa sổ chatbot" hidden>
+    <header class="chatbot-header">
+      <div class="chatbot-title">
+        <strong>0.1 Coffee</strong>
+        <div class="chatbot-sub">Hỗ trợ nhanh</div>
+      </div>
+      <button type="button" class="chatbot-close" id="chatbotClose" aria-label="Đóng chatbot">×</button>
+    </header>
+
+    <div class="chatbot-body" id="chatbotBody">
+      <div class="chatbot-msg bot">
+        <div class="bubble chatbot-bubble-intro">
+          <%= (chatbotConfig && chatbotConfig.introText) ? chatbotConfig.introText : 'Xin chào! Mình có thể giúp gì cho bạn?' %>
+          <div class="chatbot-hints">
+            <button type="button" class="hint" data-hint="Giờ mở cửa">Giờ mở cửa</button>
+            <button type="button" class="hint" data-hint="Địa chỉ cửa hàng">Địa chỉ</button>
+            <button type="button" class="hint" data-hint="WiFi">WiFi</button>
+            <button type="button" class="hint" data-hint="menu">Menu</button>
+            <button type="button" class="hint" data-hint="gợi ý">Gợi ý</button>
+            <button type="button" class="hint" data-hint="khuyến mãi">Khuyến mãi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="chatbot-input" id="chatbotForm">
+      <input class="form-control form-control-sm" id="chatbotText" name="message" maxlength="500" autocomplete="off" placeholder="Nhập tin nhắn..." aria-label="Tin nhắn" />
+      <button class="btn btn-sm btn-primary" type="submit">Gửi</button>
+    </form>
+  </section>
+</div>

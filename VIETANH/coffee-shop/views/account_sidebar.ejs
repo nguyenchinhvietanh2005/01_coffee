@@ -1,0 +1,13 @@
+<div class="account-sidebar">
+  <div class="account-root">TÀI KHOẢN</div>
+  <ul class="account-list">
+    <li><a href="/account/edit">CHỈNH SỬA THÔNG TIN</a></li>
+    <li><a href="/account/orders">ĐƠN HÀNG</a></li>
+    <li><a class="account-logout" href="/auth/logout">ĐĂNG XUẤT</a></li>
+    <li>
+      <form method="post" action="/account/delete" onsubmit="return confirm('Bạn có chắc muốn xóa tài khoản?');">
+        <button class="account-delete" type="submit">XOÁ TÀI KHOẢN</button>
+      </form>
+    </li>
+  </ul>
+</div>

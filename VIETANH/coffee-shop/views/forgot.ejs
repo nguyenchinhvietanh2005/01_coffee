@@ -1,0 +1,11 @@
+<div class="auth">
+  <h1>Quên mật khẩu</h1>
+  <% if (typeof message !== 'undefined') { %>
+    <div class="alert alert-info"><%= message %></div>
+  <% } %>
+  <form method="post" action="/auth/forgot">
+    <div class="mb-2"><label>Email đăng ký <input name="email" type="email" class="form-control"></label></div>
+    <button class="btn btn-primary">Gửi yêu cầu khôi phục</button>
+  </form>
+  <p class="mt-2"><a href="/auth/login">Quay lại Đăng nhập</a></p>
+</div>

@@ -1,0 +1,37 @@
+<h2><%= item ? 'Sửa tin tức' : 'Thêm tin tức' %></h2>
+<% if (typeof errors !== 'undefined' && errors.length) { %>
+  <div class="alert alert-danger">
+    <ul>
+      <% errors.forEach(e => { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+<form method="post" action="<%= item ? ('/admin/news/' + item.id + '/edit') : '/admin/news/new' %>">
+  <div class="mb-3">
+    <label class="form-label">Tiêu đề</label>
+    <input class="form-control" name="title" value="<%= item ? item.title : '' %>" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Slug</label>
+    <input class="form-control" name="slug" value="<%= item ? item.slug : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nội dung</label>
+    <textarea class="form-control" name="content" rows="6"><%= item ? item.content : '' %></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Ảnh (URL)</label>
+    <input class="form-control" name="imageUrl" value="<%= item ? item.imageUrl : '' %>" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Loại</label>
+    <select class="form-select" name="type">
+      <option value="news" <%= item && item.type==='news' ? 'selected' : '' %>>News</option>
+      <option value="announcement" <%= item && item.type==='announcement' ? 'selected' : '' %>>Announcement</option>
+    </select>
+  </div>
+  <button class="btn btn-primary">Lưu</button>
+  <a class="btn btn-secondary" href="/admin/news">Hủy</a>
+</form>

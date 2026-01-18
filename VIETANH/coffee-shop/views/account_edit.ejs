@@ -1,0 +1,35 @@
+<div class="row g-3">
+  <div class="col-md-3">
+    <%- include('account_sidebar') %>
+  </div>
+  <div class="col-md-9">
+    <h2 class="mb-3">Chỉnh sửa tài khoản</h2>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+    <div class="card p-3">
+      <form method="post" action="/account/edit" class="row g-2">
+        <div class="col-12">
+          <label class="form-label">Tên</label>
+          <input class="form-control" type="text" name="name" value="<%= user.name %>">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" name="email" value="<%= user.email %>">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Điện thoại</label>
+          <input class="form-control" type="text" name="phone" value="<%= user.phone %>">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Địa chỉ</label>
+          <textarea class="form-control" name="address" rows="3"><%= user.address %></textarea>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Lưu</button>
+          <a class="btn btn-outline-secondary" href="/account">Hủy</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

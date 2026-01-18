@@ -1,0 +1,34 @@
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <h2 class="mb-0">Quản lý người dùng</h2>
+  <a class="btn btn-sm btn-outline-secondary" href="/admin">Về dashboard</a>
+</div>
+  <% if (!users || users.length === 0) { %>
+    <p>Không có người dùng.</p>
+  <% } else { %>
+    <div class="card p-2 p-md-3">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+        <tr><th>ID</th><th>Tên</th><th>Email</th><th>Vai trò</th><th>Ngày</th><th>Hành động</th></tr>
+          </thead>
+          <tbody>
+        <% users.forEach(u => { %>
+          <tr>
+            <td><%= u.id %></td>
+            <td><%= u.name %></td>
+            <td><%= u.email %></td>
+            <td><%= u.role %></td>
+            <td><%= new Date(u.createdAt).toLocaleString() %></td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" href="/admin/users/<%= u.id %>">Xem</a>
+              <form method="post" action="/admin/users/<%= u.id %>/delete" style="display:inline" onsubmit="return confirm('Xóa người dùng?')">
+                <button class="btn btn-sm btn-danger">Xóa</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% } %>

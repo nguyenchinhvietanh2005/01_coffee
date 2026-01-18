@@ -1,0 +1,97 @@
+{
+  "scope": {
+    "allowOffTopic": true,
+    "allowExpertAdvice": true,
+    "commerceMode": "create_order",
+    "aiMode": "on_topic_and_offtopic"
+  },
+  "policies": {
+    "shippingText": "Website hỗ trợ đặt hàng và ghi chú địa chỉ/điện thoại khi checkout. Phí giao (nếu có) sẽ được xác nhận khi liên hệ.",
+    "paymentText": "Bạn thanh toán theo hướng dẫn tại trang Giỏ hàng/Checkout. Nếu cần hỗ trợ, vui lòng liên hệ quán.",
+    "returnText": "Nếu có vấn đề với đồ uống/sản phẩm, bạn vui lòng liên hệ quán sớm nhất để được hỗ trợ đổi/trả theo chính sách hiện hành.",
+    "privacyText": "Quán chỉ sử dụng thông tin bạn cung cấp để xử lý đơn hàng và hỗ trợ khách hàng. Không chia sẻ cho bên thứ ba (trừ khi cần để xử lý đơn/tuân thủ pháp luật)."
+  },
+  "introText": "Chào bạn! Mình là chatbot của 0.1 Coffee. Mình có thể giúp bạn xem menu, gợi ý món, và hỗ trợ đặt món nhanh.",
+  "persona": {
+    "maxSentences": 6
+  },
+  "addressText": "Bạn ghé quán tại: 120 Yên Lãng",
+  "phoneText": "SĐT liên hệ: 0349655895",
+  "wifiText": "Mật khẩu Wifi: 88888888",
+  "seatingText": "Quán có chỗ ngồi trong nhà và khu vực phù hợp làm việc/học tập tuỳ thời điểm.",
+  "hoursText": "Quán mở cửa mỗi ngày 07:00–22:00 (có thể thay đổi theo ngày lễ).",
+  "promoText": "Bạn có thể theo dõi ưu đãi tại mục Tin tức. Nếu có voucher, quán sẽ cập nhật tại đó.",
+  "enableUpsell": true,
+  "enableSuggestions": true,
+  "faqItems": [
+    {
+      "question": "Phí ship / giao hàng như thế nào?",
+      "keywords": [
+        "ship",
+        "giao",
+        "giao hang",
+        "giao hàng",
+        "phi giao",
+        "phí giao",
+        "van chuyen",
+        "vận chuyển"
+      ],
+      "answer": "Website hỗ trợ đặt hàng và ghi chú địa chỉ/điện thoại khi checkout. Phí giao (nếu có) sẽ được xác nhận khi liên hệ.",
+      "actions": [
+        {
+          "type": "open",
+          "url": "/cart",
+          "label": "Mở giỏ hàng"
+        },
+        {
+          "type": "open",
+          "url": "/contact",
+          "label": "Liên hệ"
+        }
+      ]
+    },
+    {
+      "question": "Cách đặt hàng nhanh?",
+      "keywords": [
+        "dat hang",
+        "đặt hàng",
+        "mua",
+        "checkout",
+        "thanh toan",
+        "thanh toán"
+      ],
+      "answer": "Bạn có thể gõ ngay trong chat: “đặt 2 cà phê đen”. Hoặc vào menu → thêm giỏ → vào Giỏ hàng để checkout.",
+      "actions": [
+        {
+          "type": "open",
+          "url": "/products?category=all",
+          "label": "Mở menu"
+        },
+        {
+          "type": "open",
+          "url": "/cart",
+          "label": "Mở giỏ hàng"
+        }
+      ]
+    },
+    {
+      "question": "Có khuyến mãi / voucher không?",
+      "keywords": [
+        "khuyen mai",
+        "khuyến mãi",
+        "voucher",
+        "giam gia",
+        "giảm giá",
+        "ưu đãi"
+      ],
+      "answer": "Bạn có thể theo dõi ưu đãi tại mục Tin tức. Nếu có voucher, quán sẽ cập nhật tại đó.",
+      "actions": [
+        {
+          "type": "open",
+          "url": "/news",
+          "label": "Xem tin tức"
+        }
+      ]
+    }
+  ]
+}

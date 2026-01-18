@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Đồ ăn vặt">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="260" cy="230" r="170" fill="#fb7185" opacity="0.12"/>
+  <circle cx="940" cy="610" r="220" fill="#f59e0b" opacity="0.14"/>
+
+  <g transform="translate(190,210)">
+    <rect x="0" y="260" width="820" height="200" rx="90" fill="url(#tray)" stroke="#92400e" stroke-opacity="0.2" stroke-width="6"/>
+
+    <!-- skewers -->
+    <g opacity="0.95">
+      <rect x="140" y="80" width="26" height="360" rx="13" fill="#a16207"/>
+      <rect x="220" y="60" width="26" height="380" rx="13" fill="#a16207"/>
+      <rect x="300" y="90" width="26" height="350" rx="13" fill="#a16207"/>
+    </g>
+
+    <!-- bites -->
+    <g>
+      <circle cx="153" cy="170" r="44" fill="#ef4444" opacity="0.85"/>
+      <circle cx="153" cy="260" r="44" fill="#f97316" opacity="0.85"/>
+      <circle cx="153" cy="350" r="44" fill="#f59e0b" opacity="0.85"/>
+
+      <circle cx="233" cy="160" r="44" fill="#34d399" opacity="0.8"/>
+      <circle cx="233" cy="250" r="44" fill="#60a5fa" opacity="0.8"/>
+      <circle cx="233" cy="340" r="44" fill="#a78bfa" opacity="0.8"/>
+
+      <circle cx="313" cy="180" r="44" fill="#fbbf24" opacity="0.85"/>
+      <circle cx="313" cy="270" r="44" fill="#fb7185" opacity="0.85"/>
+      <circle cx="313" cy="360" r="44" fill="#22c55e" opacity="0.85"/>
+    </g>
+
+    <text x="610" y="180" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="54" fill="#7c2d12" opacity="0.9">Đồ ăn vặt</text>
+    <text x="610" y="250" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" fill="#7c2d12" opacity="0.7">Grill • Fried • Combo</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<div class="row g-3">
+  <div class="col-md-3">
+    <%- include('account_sidebar') %>
+  </div>
+  <div class="col-md-9">
+    <div class="page-hero mb-3 no-reveal">
+      <div class="page-hero-inner">
+        <div>
+          <div class="page-eyebrow intro-item">Account</div>
+          <h2 class="page-title intro-item">Lịch sử đơn hàng</h2>
+          <p class="page-sub intro-item">Theo dõi trạng thái và chi tiết đơn.</p>
+        </div>
+      </div>
+    </div>
+      <% if (!orders || orders.length === 0) { %>
+        <p>Không có đơn hàng.</p>
+      <% } else { %>
+        <div class="list-group">
+          <% orders.forEach(o => { %>
+            <div class="list-group-item tilt-card" style="border-radius:18px;border:1px solid rgba(47,26,13,0.10);margin-bottom:10px">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">Đơn #<%= o.id %></h5>
+                <small><%= new Date(o.createdAt).toLocaleString() %></small>
+              </div>
+              <%
+                const statusMap = { pending: 'Đã nhận', brewing: 'Đang pha', completed: 'Hoàn thành', cancelled: 'Đã huỷ' };
+                const statusLabel = statusMap[o.status] || o.status;
+              %>
+              <p class="mb-1">Trạng thái: <strong><%= statusLabel %></strong></p>
+              <p class="mb-1">Tổng: <strong class="text-primary"><%= (o.totalAmount || 0).toLocaleString() %> VND</strong></p>
+              <ul>
+                <% o.OrderItems.forEach(item => { %>
+                  <li><%= item.quantity %> x <%= item.Product ? item.Product.name : 'Sản phẩm' %> - <%= (item.subtotal || 0).toLocaleString() %> VND</li>
+                <% }) %>
+              </ul>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+  </div>
+</div>
